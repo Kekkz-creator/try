@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panier de Iop-lait – Guilde DOFUS</title>
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #eaeaea;
+    background: url("background-classes-dofus.png") no-repeat center center fixed;
+    background-size: cover;
+}
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+header {
+    text-align: center;
+    padding: 40px 20px;
+}
+header img { width: 140px; }
+.discord {
+    background: #5865F2;
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    margin-left: 10px;
+}
+nav {
+    background: rgba(20,20,20,0.85);
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 15px;
+}
+nav a { color: #ddd; text-decoration: none; }
+section {
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px 20px;
+}
+h2 {
+    border-left: 5px solid #f0c040;
+    padding-left: 15px;
+}
+.carousel-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 20px 0;
+}
+.carousel {
+    display: flex;
+    transition: transform 0.4s ease;
+}
+.card {
+    min-width: 250px;
+    margin: 0 10px;
+    background: rgba(30,30,30,0.85);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+}
+.card img { width: 100%; border-radius: 10px; }
+.reference { border: 2px solid #5fa8ff; }
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.6);
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+}
+.arrow.left { left: 10px; }
+.arrow.right { right: 10px; }
+table {
+    border-collapse: collapse;
+}
+table th, table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #555;
+    text-align: center;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: rgba(30,30,30,0.85);
+    padding: 20px;
+    border-radius: 12px;
+    max-width: 500px;
+    margin: auto;
+}
+input, button {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+button {
+    background: #f0c040;
+    color: #000;
+    cursor: pointer;
+}
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+<div class="overlay"></div>
+
+<header>
+    <img src="logo.png" alt="Logo Guilde">
+    <h1>Panier de Iop-lait</h1>
+    <p>Guilde DOFUS – Serveur Kourial</p>
+    👥 Membres : <strong id="members">38</strong>
+    <a class="discord" href="https://discord.gg/KDGznFXH">Discord</a>
+</header>
+
+<nav>
+    <a href="#skins">Skins</a>
+    <a href="#evenements">Événements</a>
+    <a href="#arrivee-depart">Arrivée / Départ</a>
+</nav>
+
+<!-- Skins -->
+<section id="skins">
+<h2>Skins de Guilde</h2>
+<div class="carousel-wrapper">
+    <button class="arrow left" onclick="moveLeft()">&#10094;</button>
+    <div class="carousel">
+        <div class="card reference"><img src="skin-01.png" alt="Skin référence"></div>
+        <div class="card"><img src="skin-02.png" alt="Skin concours"></div>
+        <div class="card"><img src="skin-03.png" alt="Skin original"></div>
+        <!-- Ajouter ici skin-04.png, skin-05.png ... -->
+    </div>
+    <button class="arrow right" onclick="moveRight()">&#10095;</button>
+</div>
+</section>
+
+<!-- Événements avec podium -->
+<section id="evenements">
+<h2>Classement Événements</h2>
+<div style="display:flex; gap:30px; flex-wrap:wrap; align-items:flex-start;">
+
+<!-- Tableau classement -->
+<table style="flex:1; min-width:300px; background: rgba(30,30,30,0.85); color:#fff; border-radius:10px; padding:10px;">
+<thead>
+<tr>
+<th>Rang</th>
+<th>Nom du membre</th>
+<th>Événements participés</th>
+<th>Points</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>IopLait</td><td>12</td><td>120</td></tr>
+<tr><td>2</td><td>CraLait</td><td>10</td><td>100</td></tr>
+<tr><td>3</td><td>XelorYaourt</td><td>9</td><td>90</td></tr>
+<tr><td>4</td><td>FecaYaourt</td><td>8</td><td>80</td></tr>
+</tbody>
+</table>
+
+<!-- Podium avec images -->
+<div style="flex:0 0 200px; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:10px;">
+    <div style="width:80px; height:80px; display:flex; align-items:center; justify-content:center; border-radius:10px; overflow:hidden; border: 3px solid gold;">
+        <img src="skin-01.png" alt="1er" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div style="width:70px; height:70px; display:flex; align-items:center; justify-content:center; border-radius:10px; overflow:hidden; border: 3px solid silver;">
+        <img src="skin-02.png" alt="2e" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div style="width:60px; height:60px; display:flex; align-items:center; justify-content:center; border-radius:10px; overflow:hidden; border: 3px solid #cd7f32;">
+        <img src="skin-03.png" alt="3e" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+</div>
+
+</div>
+</section>
+
+<!-- Arrivée / Départ -->
+<section id="arrivee-depart">
+<h2>Arrivée / Départ des membres</h2>
+<form id="form-arrivee-depart">
+<label>Nom du membre</label>
+<input type="text" name="nom" placeholder="Ex: IopLait" required>
+<label>Date d'arrivée</label>
+<input type="date" name="arrivee" required>
+<label>Date de départ</label>
+<input type="date" name="depart">
+<button type="submit">Ajouter</button>
+</form>
+
+<table id="table-arrivee-depart" style="width:100%; background: rgba(30,30,30,0.85); color:#fff; border-radius:10px; padding:10px; margin-top:20px;">
+<thead>
+<tr>
+<th>Nom</th>
+<th>Arrivée</th>
+<th>Départ</th>
+</tr>
+</thead>
+<tbody>
+<!-- Les entrées ajoutées par le formulaire apparaîtront ici -->
+</tbody>
+</table>
+</section>
+
+<footer>© Panier de Iop-lait</footer>
+
+<script>
+let index = 0;
+const carousel = document.querySelector('.carousel');
+function moveRight(){
+    if(index < carousel.children.length - 3){
+        index++;
+        carousel.style.transform = `translateX(${-index*270}px)`;
+    }
+}
+function moveLeft(){
+    if(index > 0){
+        index--;
+        carousel.style.transform = `translateX(${-index*270}px)`;
+    }
+}
+
+let m = 38;
+setInterval(()=>{
+    if(m < 42){
+        m++;
+        members.textContent = m;
+    }
+},3000);
+
+// Gestion formulaire Arrivée / Départ
+const form = document.getElementById('form-arrivee-depart');
+const tbody = document.querySelector('#table-arrivee-depart tbody');
+
+form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const nom = form.nom.value;
+    const arrivee = form.arrivee.value;
+    const depart = form.depart.value;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${nom}</td><td>${arrivee}</td><td>${depart}</td>`;
+    tbody.appendChild(tr);
+    form.reset();
+});
+</script>
+
+</body>
+</html>
